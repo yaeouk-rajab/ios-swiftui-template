@@ -52,3 +52,18 @@ receive Apple-delivered pushes. Never commit `.p8`/`.p12` keys or provisioning p
 
 This template was assembled in a Linux sandbox with no Xcode or Swift toolchain, so nothing here has been
 compiled or run. The first run of the macOS CI job is the verification, and may need small fixes.
+
+## Releasing
+
+After CI has passed for a commit on `main`, push a tag `vX.Y.Z` (or
+`vX.Y.Z-rc.N`). `.github/workflows/release.yml` builds the app in Release,
+launches it in an iOS Simulator and publishes a GitHub Release with the zipped
+app, its checksum and build provenance:
+
+```bash
+gh attestation verify <file>.zip --repo <owner>/<repository>
+```
+
+**This is a Simulator build, not a device build.** It cannot be installed on an
+iPhone; that needs a paid Apple Developer account and a signing setup. To try
+it on a Mac, unzip it, then run `xcrun simctl install booted <name>.app`.
