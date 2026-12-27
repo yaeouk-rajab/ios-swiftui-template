@@ -203,3 +203,13 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:actions"
+
+  # The release build, launched in a Simulator, so a broken release shows up
+  # before a tag is pushed.
+  release-build:
+    name: Release build and launch (Simulator)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: .github/scripts/simulator-release.sh StarterAppIOS com.example.starterapp 0.0.0
